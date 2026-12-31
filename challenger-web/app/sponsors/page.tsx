@@ -13,6 +13,7 @@ type SponsorItem = {
   name: string;
   src: string;
   href?: string;
+  fallbackSrc?: string;
 };
 
 // ... (로고 데이터는 그대로 유지) ...
@@ -58,7 +59,12 @@ const tiers: { title: string; items: SponsorItem[] }[] = [
       { name: "BENDER", src: "/sponsors/marquee/tiers/Gold/bender.png" },
       { name: "CAROUND", src: "/sponsors/marquee/tiers/Gold/caround.png" },
       { name: "GT2i", src: "/sponsors/marquee/tiers/Gold/gt2i.png" },
-      { name: "Synology", src: "/sponsors/marquee/tiers/Gold/synology.svg", href: "https://www.synology.com/ko-kr" },
+      {
+        name: "Synology",
+        src: "/sponsors/marquee/tiers/Gold/Synology.png",
+        fallbackSrc: "/sponsors/marquee/tiers/Gold/synology.svg",
+        href: "https://www.synology.com/ko-kr",
+      },
     ],
   },
   {
@@ -77,7 +83,7 @@ const tiers: { title: string; items: SponsorItem[] }[] = [
   },
 ];
 
-function SponsorCard({ name, src, href }: SponsorItem) {
+function SponsorCard({ name, src, href, fallbackSrc }: SponsorItem) {
   const cardClass =
     "rounded-2xl bg-zinc-900 p-8 border border-white/10 flex flex-col items-center justify-center hover:border-white/30 transition duration-300";
   const content = (
@@ -85,6 +91,11 @@ function SponsorCard({ name, src, href }: SponsorItem) {
       <div className="h-24 md:h-32 w-full flex items-center justify-center">
         <img
           src={src}
+          onError={({ currentTarget }) => {
+            if (fallbackSrc && currentTarget.getAttribute("src") === src) {
+              currentTarget.src = fallbackSrc;
+            }
+          }}
           alt={name}
           className="max-h-full max-w-full object-contain"
           draggable={false}
@@ -224,6 +235,7 @@ ${message}`;
                       name={it.name}
                       src={it.src}
                       href={it.href}
+                      fallbackSrc={it.fallbackSrc}
                     />
                   ))}
                 </div>
