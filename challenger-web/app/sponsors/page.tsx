@@ -9,8 +9,14 @@ import { translations } from "../constants/translations";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "700", "900"] });
 
+type SponsorItem = {
+  name: string;
+  src: string;
+  href?: string;
+};
+
 // ... (로고 데이터는 그대로 유지) ...
-const tiers = [
+const tiers: { title: string; items: SponsorItem[] }[] = [
   {
     title: "Lifetime Sponsor",
     items: [
@@ -52,6 +58,7 @@ const tiers = [
       { name: "BENDER", src: "/sponsors/marquee/tiers/Gold/bender.png" },
       { name: "CAROUND", src: "/sponsors/marquee/tiers/Gold/caround.png" },
       { name: "GT2i", src: "/sponsors/marquee/tiers/Gold/gt2i.png" },
+      { name: "Synology", src: "/sponsors/marquee/tiers/Gold/synology.svg", href: "https://www.synology.com/ko-kr" },
     ],
   },
   {
@@ -70,9 +77,11 @@ const tiers = [
   },
 ];
 
-function SponsorCard({ name, src }: { name: string; src: string }) {
-  return (
-    <div className="rounded-2xl bg-zinc-900 p-8 border border-white/10 flex flex-col items-center justify-center hover:border-white/30 transition duration-300">
+function SponsorCard({ name, src, href }: SponsorItem) {
+  const cardClass =
+    "rounded-2xl bg-zinc-900 p-8 border border-white/10 flex flex-col items-center justify-center hover:border-white/30 transition duration-300";
+  const content = (
+    <>
       <div className="h-24 md:h-32 w-full flex items-center justify-center">
         <img
           src={src}
@@ -82,8 +91,23 @@ function SponsorCard({ name, src }: { name: string; src: string }) {
         />
       </div>
       <p className="mt-4 text-sm font-bold text-gray-400">{name}</p>
-    </div>
+    </>
   );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cardClass}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return <div className={cardClass}>{content}</div>;
 }
 
 export default function SponsorsPage() {
@@ -199,6 +223,7 @@ ${message}`;
                       key={`${it.name}-${idx}`}
                       name={it.name}
                       src={it.src}
+                      href={it.href}
                     />
                   ))}
                 </div>

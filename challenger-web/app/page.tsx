@@ -42,6 +42,7 @@ const sponsorLogosRow3 = [
   { src: "/sponsors/marquee/redcon.png", alt: "redcon" },
   { src: "/sponsors/marquee/rincon.png", alt: "rincon" },
   { src: "/sponsors/marquee/sanyo.png", alt: "sanyo" },
+  { src: "/sponsors/marquee/synology.svg", alt: "synology" },
   { src: "/sponsors/marquee/tilton.png", alt: "tilton" },
   { src: "/sponsors/marquee/works.png", alt: "works" },
   { src: "/sponsors/marquee/ys.png", alt: "ys" },
